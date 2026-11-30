@@ -15,8 +15,13 @@ iOS アプリ「FlipTune Studio」のサポートサイトです。GitHub Pages 
 
 どのページも日本語と英語を 1 ページに並べています。
 
+- `images/`: アイコン、SNS 共有用の画像（`ogp.jpg`）、トップページのスクリーンショット
+- `sitemap.xml`: Google Search Console に登録するサイトマップ
+
 ## 更新のしかた
 
 - `main` ブランチに push すると、数分で公開サイトに反映されます。
 - Jekyll は使っていません（`.nojekyll`）。HTML をそのまま公開します。
 - アプリの新しいバージョンを出すときは、`release-notes.html` に変更内容を書き足します。中身はアプリの「設定 > 変更履歴」と同じ文にそろえます。ストアに出る前は「準備中 / Coming soon」の印を付け、公開されたら外します。
+- ページを足したら `sitemap.xml` にも足し、`lastmod` を更新します。
+- 検索まわり: 各ページに説明文（meta description）と SNS 共有用の OGP タグを入れています。トップページには App Store のアプリ情報（構造化データ）も入れています。App Store の ID は `6837619066` です。

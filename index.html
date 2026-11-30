@@ -3,33 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlipTune Studio</title>
+<title>FlipTune Studio｜ガラケーの着メロ風の曲をテンキーで作れる iPhone アプリ</title>
+<meta name="description" content="FlipTune Studio は、ガラケー（折りたたみケータイ）の着メロ作りを思い出させる iPhone 用の作曲アプリです。テンキーの 1〜7 でドレミを打ち込み、16 トラックの着メロ風の曲が作れます。MIDI の書き出し・読み込みにも対応。">
+<link rel="canonical" href="https://mazdam.github.io/fliptune-studio-site/">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6837619066">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FlipTune Studio">
+<meta property="og:title" content="FlipTune Studio｜テンキーで作る、懐かしの着メロ">
+<meta property="og:description" content="ガラケーの着メロ作りを iPhone で。テンキーでドレミを打ち込んで、16 トラックの着メロ風の曲を作れる作曲アプリです。">
+<meta property="og:url" content="https://mazdam.github.io/fliptune-studio-site/">
+<meta property="og:image" content="https://mazdam.github.io/fliptune-studio-site/images/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "FlipTune Studio",
+  "description": "ガラケーの着メロ作りを思い出させる、iPhone 用のレトロな作曲アプリ。テンキーでドレミを打ち込み、16 トラックの着メロ風の曲を作れます。",
+  "operatingSystem": "iOS 16.0 以降",
+  "applicationCategory": "MultimediaApplication",
+  "inLanguage": ["ja", "en"],
+  "url": "https://mazdam.github.io/fliptune-studio-site/",
+  "downloadUrl": "https://apps.apple.com/jp/app/fliptune-studio/id6837619066",
+  "image": "https://mazdam.github.io/fliptune-studio-site/images/icon.png",
+  "screenshot": "https://mazdam.github.io/fliptune-studio-site/images/ja_01_editor.jpg",
+  "offers": { "@type": "Offer", "price": "200", "priceCurrency": "JPY" }
+}
+</script>
 <style>
-  :root { --bg:#FCF3D9; --ink:#252D32; --muted:#5C5440; --lcd:#9DAC65; --accent:#3A6488; }
+  :root { --bg:#FCF3D9; --ink:#252D32; --muted:#5C5440; --lcd:#9DAC65; --accent:#3A6488; --card:#fff8e6; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
     font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; line-height:1.8; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-  header { background: var(--lcd); border: 3px solid var(--ink); border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
-  header h1 { margin:0; font-size: 1.4rem; }
-  header p { margin: 4px 0 0; font-size: .95rem; }
-  ul { list-style: none; padding: 0; }
-  li a { display:block; background:#fff8e6; border:2px solid var(--ink); border-radius:10px; padding:12px 16px; margin-bottom:12px; color:var(--ink); text-decoration:none; font-weight:700; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  .hero { background: var(--lcd); border: 3px solid var(--ink); border-radius: 16px; padding: 24px 20px;
+    display: flex; gap: 20px; align-items: center; }
+  .hero img { width: 96px; height: 96px; border-radius: 22px; border: 2px solid var(--ink); flex: none; }
+  .hero h1 { margin: 0; font-size: 1.6rem; line-height: 1.3; }
+  .hero p { margin: 6px 0 0; font-weight: 700; }
+  .lead { font-size: 1.05rem; margin: 28px 0 20px; }
+  .cta { display: inline-block; background: var(--ink); color: var(--bg);
+    text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
+  .cta:hover { opacity: .9; }
+  .price { display: inline-block; margin-left: 12px; color: var(--muted); font-size: .9rem; }
+  h2 { font-size: 1.15rem; border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin-top: 48px; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x mandatory; }
+  .shots img { width: 200px; height: auto; border-radius: 18px; border: 2px solid var(--ink); flex: none;
+    scroll-snap-align: start; background: #fff; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+  .features li { background: var(--card); border: 2px solid var(--ink); border-radius: 12px; padding: 12px 16px; }
+  .features strong { display: block; }
+  .links { list-style: none; padding: 0; }
+  .links a { display:block; background:var(--card); border:2px solid var(--ink); border-radius:10px; padding:12px 16px;
+    margin-bottom:12px; color:var(--ink); text-decoration:none; font-weight:700; }
+  hr { border:0; border-top: 1px dashed var(--muted); margin: 56px 0 0; }
   .muted { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 480px) {
+    .hero { flex-direction: column; text-align: center; }
+    .hero h1 { font-size: 1.4rem; }
+    .shots img { width: 160px; }
+    .price { display: block; margin: 8px 0 0; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>FlipTune Studio</h1>
-    <p>テンキーで作る、懐かしの着メロ / A retro ringtone-style composer</p>
+  <header class="hero">
+    <img src="images/icon.png" alt="FlipTune Studio のアイコン" width="96" height="96">
+    <div>
+      <h1>FlipTune Studio</h1>
+      <p>テンキーで作る、懐かしの着メロ</p>
+    </div>
   </header>
-  <ul>
-    <li><a href="release-notes.html">リリースノート / Release Notes</a></li>
-    <li><a href="support.html">サポート / Support</a></li>
-    <li><a href="privacy-policy.html">プライバシーポリシー / Privacy Policy</a></li>
-  </ul>
-  <p class="muted">© 2026 FlipTune Studio</p>
+
+  <p class="lead">
+    FlipTune Studio は、ガラケー（折りたたみケータイ）で着メロを打ち込んでいたあの頃を思い出させる、iPhone 用のレトロな作曲アプリです。
+    テンキーの 1〜7 がドレミファソラシ。十字キーで動いて押すだけで、着メロ風の曲ができあがります。楽譜が読めなくても、口ずさんだメロディをそのまま打ち込めます。
+  </p>
+  <p>
+    <a class="cta" href="https://apps.apple.com/jp/app/fliptune-studio/id6837619066">App Store で見る</a>
+    <span class="price">iPhone 用（iOS 16 以降）・¥200</span>
+  </p>
+
+  <section lang="ja">
+    <h2>画面</h2>
+    <div class="shots">
+      <img src="images/ja_01_editor.jpg" alt="着メロを打ち込む作曲画面。液晶風の画面に音符が並び、下にテンキーと十字キーがある" width="496" height="1080" loading="lazy">
+      <img src="images/ja_02_play.jpg" alt="再生中の画面。低音から高音までのレベルメーターが光る" width="496" height="1080" loading="lazy">
+      <img src="images/ja_03_instrument.jpg" alt="128 の音色とドラムセットから選ぶ画面" width="496" height="1080" loading="lazy">
+      <img src="images/ja_04_tracks.jpg" alt="16 トラックの一覧画面" width="496" height="1080" loading="lazy">
+      <img src="images/ja_05_menu.jpg" alt="MIDI の書き出しなどを選ぶメニュー" width="496" height="1080" loading="lazy">
+    </div>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>テンキーで着メロを打ち込み</strong>1〜7 でドレミ、0 で休符。十字キーで動かすと音を鳴らして確かめられます。</li>
+      <li><strong>16 トラックで本格的に</strong>メロディ・ベース・ドラムを重ねて、着メロらしい厚みのある曲に。</li>
+      <li><strong>128 の音色とドラム</strong>General MIDI の音色と 8 種類のドラムセット。タップで試聴できます。</li>
+      <li><strong>レベルメーターつき再生</strong>再生中は 16 帯のレベルメーターがきらめく、液晶風のレトロな画面。</li>
+      <li><strong>MIDI の書き出し・読み込み</strong>作った曲を MIDI ファイル（.mid）で書き出し、他のアプリや DTM でも使えます。</li>
+      <li><strong>アカウント不要・通信なし</strong>作った曲はすべてお使いの端末の中だけに保存されます。日本語と英語に対応。</li>
+    </ul>
+
+    <h2>サポート</h2>
+    <ul class="links">
+      <li><a href="release-notes.html">リリースノート / Release Notes</a></li>
+      <li><a href="support.html">サポート・よくある質問 / Support</a></li>
+      <li><a href="privacy-policy.html">プライバシーポリシー / Privacy Policy</a></li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section lang="en">
+    <h2>FlipTune Studio — a retro ringtone-style composer for iPhone</h2>
+    <p>
+      FlipTune Studio brings back the days of composing ringtones on a flip phone.
+      Keys 1-7 on the keypad are Do, Re, Mi, Fa, Sol, La, Ti: move with the D-pad, tap to drop notes in place, and layer up to 16 tracks with 128 General MIDI instruments.
+      Export your songs as MIDI files. No account, no network: your songs stay on your device.
+    </p>
+    <p><a class="cta" href="https://apps.apple.com/app/fliptune-studio/id6837619066">View on the App Store</a></p>
+  </section>
+
+  <p class="muted" style="margin-top:40px">© 2026 FlipTune Studio</p>
 </main>
 </body>
 </html>

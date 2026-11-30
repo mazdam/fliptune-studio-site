@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlipTune Studio リリースノート / Release Notes</title>
+<meta name="description" content="着メロ風の作曲アプリ FlipTune Studio のバージョンごとの変更内容です。">
+<link rel="canonical" href="https://mazdam.github.io/fliptune-studio-site/release-notes.html">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6837619066">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlipTune Studio">
+<meta property="og:title" content="FlipTune Studio リリースノート / Release Notes">
+<meta property="og:description" content="着メロ風の作曲アプリ FlipTune Studio のバージョンごとの変更内容です。">
+<meta property="og:url" content="https://mazdam.github.io/fliptune-studio-site/release-notes.html">
+<meta property="og:image" content="https://mazdam.github.io/fliptune-studio-site/images/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg:#FCF3D9; --ink:#252D32; --muted:#5C5440; --lcd:#9DAC65; --accent:#3A6488; }
   * { box-sizing: border-box; }
@@ -22,6 +34,7 @@
   .release h3 { margin: 0; font-size: 1.05rem; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .badge { font-size: .75rem; font-weight: 700; color: var(--bg); background: var(--accent);
     border-radius: 999px; padding: 0 10px; }
+  .date { font-size: .85rem; font-weight: 400; color: var(--muted); }
   .release ul { margin: 8px 0; padding-left: 1.2em; }
   .release li { margin-bottom: 6px; }
   a { color: var(--accent); }
@@ -52,7 +65,7 @@
     </div>
 
     <div class="release">
-      <h3>1.0.1</h3>
+      <h3>1.0.1 <span class="date">2026-11-29</span></h3>
       <ul>
         <li>音声の出力先（本体のスピーカー ⇔ Bluetooth イヤホンなど）を切り替えると、音色が単純な音に変わってしまう不具合を直しました。</li>
         <li>MIDI の書き出しに「FlipTune 用」を追加しました。トラックをまとめずに書き出し、FlipTune Studio で元どおりに読み込めます（三連符・付点・ドラムの分け方もそのまま）。</li>
@@ -61,7 +74,7 @@
     </div>
 
     <div class="release">
-      <h3>1.0.0</h3>
+      <h3>1.0.0 <span class="date">2026-11-26</span></h3>
       <ul>
         <li>最初のリリース。</li>
       </ul>
@@ -86,7 +99,7 @@
     </div>
 
     <div class="release">
-      <h3>1.0.1</h3>
+      <h3>1.0.1 <span class="date">2026-11-29</span></h3>
       <ul>
         <li>Fixed instruments turning into a plain beep after switching the audio output (for example, between the speaker and Bluetooth earphones).</li>
         <li>Added a "for FlipTune" MIDI export. It keeps every track separate, so FlipTune Studio opens the file exactly as it was, including triplets, dotted notes and drum tracks.</li>
@@ -95,7 +108,7 @@
     </div>
 
     <div class="release">
-      <h3>1.0.0</h3>
+      <h3>1.0.0 <span class="date">2026-11-26</span></h3>
       <ul>
         <li>First release.</li>
       </ul>
